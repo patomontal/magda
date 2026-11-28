@@ -1,0 +1,580 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Caminantes San Rafael 2027</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;600;700;800&display=swap">
+<style>
+/* Layout: banda de portada azul oscuro + línea de tiempo por día con tarjetas plegables; el rojo se usa solo para destacar, sobre neutros grises. */
+:root {
+  --bg: #F3F4F6; --surface: #FFFFFF; --ink: #1C2333; --muted: #5F6672; --line: #DADDE2;
+  --denim: #15233F; --denim-ink: #FFFFFF; --goggle: #C8102E; --goggle-ink: #FFFFFF; --ochre: #C8102E;
+  --ok: #2B7A4B; --ok-bg: #E3F3E9; --warn: #9A6410; --warn-bg: #FFF4D6; --risk-hi: #B3261E;
+  --chip: #E7E9ED;
+  --f-display: "Baloo 2", "Trebuchet MS", system-ui, sans-serif;
+  --f-body: "Nunito", "Segoe UI", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #131518; --surface: #1D2025; --ink: #ECEEF1; --muted: #A3A8B1; --line: #30343B;
+  --denim: #17243F; --denim-ink: #ECEEF1; --goggle: #E5484D; --goggle-ink: #FFFFFF; --ochre: #F06A6E;
+  --ok: #74D39C; --ok-bg: #1B3A2A; --warn: #F0C064; --warn-bg: #3A2F14; --risk-hi: #F2867E;
+  --chip: #272A30; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #131518; --surface: #1D2025; --ink: #ECEEF1; --muted: #A3A8B1; --line: #30343B;
+  --denim: #17243F; --denim-ink: #ECEEF1; --goggle: #E5484D; --goggle-ink: #FFFFFF; --ochre: #F06A6E;
+  --ok: #74D39C; --ok-bg: #1B3A2A; --warn: #F0C064; --warn-bg: #3A2F14; --risk-hi: #F2867E;
+  --chip: #272A30; color-scheme: dark }
+
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: var(--f-body); font-size: 15px; line-height: 1.55; }
+.wrap { max-width: 980px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+h1, h2, h3 { font-family: var(--f-display); text-wrap: balance; margin: 0; line-height: 1.15; }
+button, select { font: inherit; color: inherit; }
+:focus-visible { outline: 3px solid var(--goggle); outline-offset: 2px; border-radius: 6px; }
+
+/* Portada */
+.hero { background: var(--denim); color: var(--denim-ink); margin-top: calc(-1 * env(safe-area-inset-top, 0px)); padding-top: calc(env(safe-area-inset-top, 0px) + 2.25rem); padding-bottom: 2rem; }
+.hero .wrap { display: grid; gap: 1rem; }
+.eyebrow { font-size: .78rem; letter-spacing: .08em; text-transform: uppercase; font-weight: 800; opacity: .85; }
+.hero h1 { font-size: clamp(2.2rem, 7vw, 3.6rem); font-weight: 800; }
+.hero h1 mark { background: var(--goggle); color: var(--goggle-ink); padding: 0 .3em; border-radius: .4em; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+.meta { display: flex; flex-wrap: wrap; gap: .4rem 1.2rem; font-weight: 700; }
+.motto { font-family: var(--f-display); font-size: 1.2rem; font-weight: 600; max-width: 60ch; }
+.motto small { display: block; font-family: var(--f-body); font-size: .85rem; font-weight: 400; opacity: .85; margin-top: .15rem; }
+.goals { display: flex; flex-wrap: wrap; gap: .4rem; list-style: none; margin: 0; padding: 0; }
+.goals li { background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.22); border-radius: 999px; padding: .25rem .75rem; font-size: .85rem; font-weight: 600; }
+
+/* Resumen */
+.summary { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: .75rem; margin-top: -1.1rem; }
+.stat { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: .8rem 1rem; min-width: 0; }
+.stat b { font-family: var(--f-display); font-size: 1.6rem; display: block; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.stat span { color: var(--muted); font-size: .85rem; }
+.bar { height: 8px; background: var(--chip); border-radius: 99px; overflow: hidden; margin-top: .45rem; }
+.bar i { display: block; height: 100%; background: var(--goggle); border-radius: 99px; width: 0; transition: width .5s ease; }
+.source { display: flex; align-items: center; gap: .5rem; flex-wrap: wrap; }
+.dot { width: 9px; height: 9px; border-radius: 50%; background: var(--muted); flex: none; }
+.dot.live { background: var(--ok); }
+.dot.err { background: var(--warn); }
+.linkbtn { background: none; border: 0; padding: 0; color: var(--denim); font-weight: 800; cursor: pointer; text-decoration: underline; }
+:root[data-theme="dark"] .linkbtn { color: var(--goggle); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .linkbtn { color: var(--goggle); } }
+
+/* Filtros */
+.filters { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--bg); padding-block: .8rem; margin-top: 1rem; border-bottom: 1px solid var(--line); display: grid; gap: .6rem; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--bg); }
+.days { display: flex; gap: .35rem; overflow-x: auto; scrollbar-width: thin; padding-bottom: 2px; }
+.days button { flex: none; border: 1px solid var(--line); background: var(--surface); border-radius: 10px; padding: .3rem .7rem; cursor: pointer; font-weight: 700; font-size: .88rem; }
+.days button[aria-pressed="true"] { background: var(--goggle); color: var(--goggle-ink); border-color: var(--goggle); }
+.row { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
+.row label { font-size: .8rem; color: var(--muted); font-weight: 700; }
+.row select { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: .25rem .5rem; max-width: 100%; }
+.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+.seg button { border: 0; background: var(--surface); padding: .25rem .65rem; cursor: pointer; font-size: .85rem; font-weight: 700; }
+.seg button + button { border-left: 1px solid var(--line); }
+.seg button[aria-pressed="true"] { background: var(--denim); color: var(--denim-ink); }
+
+/* Línea de tiempo */
+main { padding-block: 1.25rem 3rem; display: grid; gap: 1.75rem; }
+.day { display: grid; gap: .6rem; }
+.dayhead { display: flex; align-items: baseline; gap: .75rem; flex-wrap: wrap; }
+.dayhead h2 { font-size: 1.5rem; }
+.dayhead .count { color: var(--muted); font-size: .85rem; font-weight: 700; }
+.menu { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: .25rem .9rem; font-size: .82rem; color: var(--muted); background: var(--chip); border-radius: 10px; padding: .5rem .8rem; }
+.menu div { min-width: 0; }
+.menu b { color: var(--ink); font-size: .72rem; text-transform: uppercase; letter-spacing: .06em; display: block; }
+.list { display: grid; gap: .5rem; }
+
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; min-width: 0; }
+.card.pending { background: transparent; border-style: dashed; }
+.card.logi { background: transparent; border: 0; border-radius: 0; }
+.card summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: 3.6rem 1fr auto; gap: .2rem .8rem; padding: .75rem 1rem; align-items: start; }
+.card summary::-webkit-details-marker { display: none; }
+.card.logi summary { cursor: default; padding: .2rem 1rem; color: var(--muted); }
+.time { font-family: var(--f-display); font-weight: 700; font-size: 1.05rem; font-variant-numeric: tabular-nums; color: var(--ochre); }
+.title { min-width: 0; }
+.title h3 { font-size: 1.12rem; font-weight: 700; }
+.card.logi h3 { font-size: .95rem; font-family: var(--f-body); font-weight: 600; }
+.sub { display: flex; flex-wrap: wrap; gap: .2rem .7rem; font-size: .83rem; color: var(--muted); margin-top: .15rem; }
+.obj { font-size: .9rem; margin-top: .3rem; }
+.tags { display: flex; flex-direction: column; align-items: flex-end; gap: .3rem; }
+.pill { font-size: .72rem; font-weight: 800; border-radius: 999px; padding: .1rem .55rem; white-space: nowrap; letter-spacing: .02em; }
+.pill.ok { background: var(--ok-bg); color: var(--ok); }
+.pill.todo { background: var(--warn-bg); color: var(--warn); }
+.pill.prog { background: var(--chip); color: var(--ink); }
+.type { font-size: .72rem; font-weight: 700; color: var(--muted); border: 1px solid var(--line); border-radius: 6px; padding: 0 .4rem; }
+.risk::before { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: .3rem; background: var(--ok); vertical-align: 1px; }
+.risk.Medio::before { background: var(--warn); }
+.risk.Alto::before { background: var(--risk-hi); }
+.chev { transition: transform .2s; display: inline-block; color: var(--muted); }
+.card[open] .chev { transform: rotate(90deg); }
+
+.body { padding: 0 1rem 1rem calc(3.6rem + 1.8rem); display: grid; gap: .9rem; }
+.body section { min-width: 0; }
+.body h4 { margin: 0 0 .2rem; font-size: .74rem; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
+.body p { margin: 0 0 .45rem; max-width: 68ch; }
+.body ul { margin: 0; padding-left: 1.1rem; max-width: 68ch; }
+.body .phase { font-family: var(--f-display); font-weight: 700; font-size: .95rem; margin-top: .3rem; }
+.grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: .9rem; }
+.missing { color: var(--warn); font-weight: 700; font-size: .88rem; }
+
+.empty { color: var(--muted); text-align: center; padding: 2rem 1rem; }
+.extras { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem; }
+.box { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 1rem; min-width: 0; }
+.box h2 { font-size: 1.2rem; margin-bottom: .4rem; }
+.box ul { margin: 0; padding-left: 1.1rem; }
+.box li span { color: var(--muted); font-size: .82rem; }
+/* Fichas REME */
+#fichas { margin-bottom: 1.75rem; scroll-margin-top: 1rem; }
+#fichas > h2 { font-size: 1.5rem; margin-bottom: .2rem; }
+#fichas > p { color: var(--muted); margin: 0 0 .7rem; font-size: .9rem; }
+.fichas { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: .75rem; }
+.ficha { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: .85rem 1rem; display: grid; gap: .3rem; min-width: 0; color: inherit; text-decoration: none; }
+.ficha:hover { border-color: var(--goggle); }
+.ficha h3 { font-size: 1.08rem; }
+.ficha .sub { margin: 0; }
+.ficha p { margin: 0; font-size: .88rem; }
+.ficha-link { font-weight: 800; color: var(--goggle); }
+footer { color: var(--muted); font-size: .82rem; padding-block: 0 2.5rem; }
+footer a { color: inherit; font-weight: 700; }
+
+@media (max-width: 560px) {
+  .card summary { grid-template-columns: 3rem 1fr; }
+  .tags { grid-column: 2; flex-direction: row; flex-wrap: wrap; align-items: center; }
+  .body { padding-left: 1rem; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow">Comunidad Caminante Inti Huasi · Grupo Scout Santa María Magdalena 037</div>
+    <h1>Campamento <mark>San Rafael</mark> 2027</h1>
+    <div class="meta"><span>8 al 17 de enero</span><span>Camping Movimiento Familiar Cristiano, Mendoza</span></div>
+    <p class="motto">«La unión hace la fuerza, la alegría da vida»<small>Fondo motivador: los Minions recorren el mundo buscando al mejor líder y descubren que el verdadero tesoro es un lugar unido por la amistad, el compromiso, el servicio y la aventura.</small></p>
+    <ul class="goals" aria-label="Objetivos del campamento">
+      <li>Unión, respeto y lazos en la Comunidad</li>
+      <li>Roles de equipo y responsabilidad</li>
+      <li>Conexión con el medio natural</li>
+      <li>Trabajo en equipo</li>
+      <li>Compromiso</li>
+    </ul>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="summary">
+    <div class="stat"><b id="s-fichas">–</b><span>fichas completas</span><div class="bar"><i id="s-bar"></i></div></div>
+    <div class="stat"><b id="s-pend">–</b><span>actividades sin ficha</span></div>
+    <div class="stat"><b id="s-costo">–</b><span>costo cargado en fichas</span></div>
+    <div class="stat source"><span class="dot" id="src-dot"></span><span id="src-text">Copia guardada del 27/11</span><button class="linkbtn" id="src-btn" type="button" hidden>Actualizar</button></div>
+  </div>
+
+  <div class="filters" role="region" aria-label="Filtros">
+    <div class="days" id="days" role="group" aria-label="Día"></div>
+    <div class="row">
+      <label for="f-resp">Responsable</label>
+      <select id="f-resp"><option value="">Todos</option></select>
+      <label for="f-tipo">Tipo</label>
+      <select id="f-tipo"><option value="">Todos</option></select>
+      <div class="seg" id="f-estado" role="group" aria-label="Estado de la ficha">
+        <button type="button" data-v="" aria-pressed="true">Todas</button>
+        <button type="button" data-v="Completa" aria-pressed="false">Completas</button>
+        <button type="button" data-v="pend" aria-pressed="false">Sin ficha</button>
+      </div>
+    </div>
+  </div>
+
+  <main id="timeline" aria-live="polite"></main>
+
+  <section id="fichas" hidden>
+    <h2>Fichas REME</h2>
+    <p>Se suman solas cuando alguien sube una ficha a la carpeta ACTIVIDADES de Drive.</p>
+    <div class="fichas" id="fichas-list"></div>
+  </section>
+
+  <div class="extras">
+    <div class="box"><h2>Materiales a llevar</h2><ul id="materiales"></ul></div>
+    <div class="box"><h2>Para resolver</h2><ul id="resolver"></ul></div>
+  </div>
+</div>
+
+<footer class="wrap">
+  <p>Los datos salen de la planilla <a href="https://docs.google.com/spreadsheets/d/1naWns07iB4nrAgr9DMt_LixHIq8APd_iaWK01E1WI78/edit" target="_blank" rel="noopener">Caminantes San Rafael 2027 – Actividades</a>. Cargá o corregí ahí cada actividad y el sitio se actualiza al abrirlo.</p>
+</footer>
+
+<script>
+(() => {
+const SHEET_ID = "1naWns07iB4nrAgr9DMt_LixHIq8APd_iaWK01E1WI78";
+const DAYS = [["Vie 8","Viernes 8"],["Sáb 9","Sábado 9"],["Dom 10","Domingo 10"],["Lun 11","Lunes 11"],["Mar 12","Martes 12"],["Mié 13","Miércoles 13"],["Jue 14","Jueves 14"],["Vie 15","Viernes 15"],["Sáb 16","Sábado 16"],["Dom 17","Domingo 17"],["A confirmar","Día a confirmar"]];
+
+/* Copia de respaldo: mismas filas que la planilla al 27/11. Se usa si la planilla no se puede leer. */
+const FALLBACK_ACT = [["ID","Día","Hora","Actividad","Tipo","Responsable","Duración","Estado","Objetivos","Materiales","Costo","Desarrollo","Recupero","Riesgo","Detalle de riesgo","Áreas de desarrollo","Puntos de la Ley","Anexos","Notas"],
+["A01","Vie 8","19:30","Viaje de ida","Logística","","","No requiere ficha","","","","","","","","","","","Salida hacia San Rafael."],
+["A02","Sáb 9","10:00","Llegada al camping y descarga","Logística","","","No requiere ficha","","","","","","","","","","","Almuerzo a la canasta. Cenamos todos juntos para descansar del viaje."],
+["A03","Sáb 9","11:30","Reconocimiento del lugar","Comunidad","Agustina Antonio","1 hora","Completa","Que la comunidad conozca el lugar de campamento.","","","Recorrido completo del camping: baños, cocina, comedor, sector de carpas y demás espacios importantes, aclarando cuáles están habilitados para usar.\nSe hace siempre que el clima acompañe. Si llueve, se toman los recaudos necesarios (pilotos) sin correr riesgos innecesarios.","Al terminar nos juntamos para repasar las normas de convivencia del lugar y abrir espacio para sumar alguna. También se comparten los horarios comunes del campamento, aclarando que pueden ser flexibles.","Bajo","Botiquín a mano.\nTodos hidratados, con gorro y protector solar.","","","","En el cronograma figura como «Act. 1 Descubierta Rincones»."],
+["A04","Sáb 9","14:00","Armado de campamento","Técnica","Agustina Antonio","1 hora","Completa","Que la comunidad arme las carpas y su base.","Carpas\nSoguines\nCajón de la comunidad\nTroncos","","Después del reconocimiento se arma la base (donde cocinan y comen) y las carpas. El modelo de la base ya está pensado y los soguines y troncos ya están separados. Si hace falta modificar algo, se resuelve con los materiales disponibles.\nToda la comunidad colabora en ambos armados.","Al terminar nos reunimos en la base y miramos juntos el trabajo. Preguntamos si todos pudieron colaborar, cómo se sintieron y qué les resultó más fácil y más difícil, para saber qué reforzar con cada uno.","Bajo","Delimitar la zona rastrillada para las carpas; no armar debajo de árboles ni sobre piedras o elementos que lastimen.\nCuidado con las construcciones en altura de la base.\nBotiquín presente. Hidratación, gorro y protector solar.","","","",""],
+["A05","Sáb 9","15:00","Búsqueda del tesoro","Juego","Amma","","Pendiente","","","","","","","","","","","En el cronograma figura como «Act. 3 Búsqueda del tesoro (Amma)»."],
+["A06","Sáb 9","16:00","Abrazos que dejan huellas","Comunidad","Malvina Iraeta","1 hora","Completa","Fortalecer los vínculos entre los integrantes de la Comunidad, promoviendo el compañerismo, la confianza y el afecto.\nGenerar un espacio de integración para compartir un momento divertido y significativo.\nValorar a las personas y los pequeños gestos que hacen especial cada experiencia.\nDejar un recuerdo colectivo del campamento a través de las huellas de colores en las remeras.","Una remera blanca de algodón por participante (cada uno trae la suya)\nPintura para tela no tóxica y apta para la piel (6 colores)\nBandejas o recipientes para la pintura\n40 papelitos con consignas","$16,200","INICIO\nRonda con todos usando su remera blanca. En el centro, un recipiente con papelitos doblados con consignas. Se explica que, con frases divertidas, inesperadas y emotivas, van a elegir a otros integrantes para compartir un abrazo y dejar una huella de color en su remera. No es una competencia: la idea es disfrutar y crear recuerdos juntos.\nACTIVIDAD PRINCIPAL\nPor turnos, cada uno saca un papelito, lee la consigna en voz alta y elige a alguien que la represente. Con su consentimiento, se pinta las palmas y le da un abrazo, dejando las manos marcadas en la espalda de la remera. Quien recibió el abrazo saca el siguiente papelito. Se alienta que participen todos, sin dejar a nadie afuera, hasta terminar las consignas o hasta que los educadores decidan cerrar.\nCIERRE\nSe observan las remeras y sus huellas. En ronda, cada uno comparte cómo se sintió y qué significan las marcas. Los educadores destacan que cada huella representa a una persona y un momento compartido: así como las remeras quedan marcadas, cada uno se lleva algo de quienes compartieron el camino.","• ¿Cómo se sintieron durante la actividad?\n• ¿Les sorprendió alguna de las personas que eligieron o que los eligió?\n• ¿Alguna consigna les hizo recordar un momento especial?\n• ¿Qué creen que representa cada huella en sus remeras?\n• ¿Qué se llevan de este momento compartido?\n• ¿Qué hace que nuestra Comunidad sea un lugar al que queremos pertenecer?","Bajo","Pintura en ojos o boca: usar pintura no tóxica, evitar tocarse la cara y lavarse al terminar.\nAlergias o irritaciones: consultar antes y no aplicar sobre piel irritada o lastimada.\nContacto físico: los abrazos no son obligatorios; quien no quiera puede dejar la huella en la remera sin contacto.\nManchas: proteger objetos cercanos y avisar que las remeras quedan manchadas para siempre.","","","40 consignas en papelitos (ver ficha en el documento de planificación).","Costo: $2.700 por pintura, aprox. 6 colores. En el cronograma figura como «Act. 4»."],
+["A07","Sáb 9","19:30","Actividad integral de grupo «Pingüi»","Grupo","","","Pendiente","","","","","","","","","","","Actividad rápida antes de la cena: «deseos de campamento»."],
+["A08","Dom 10","10:00","Volante","Salida","","","Pendiente","","","","","","","","","","","Sale el domingo 10 a las 10:00 y vuelve el lunes 11 a las 11:30."],
+["A09","Lun 11","14:00","Armado de base","Técnica","","","Pendiente","","","","","","","","","","","La ficha «Armado de campamento» ya incluye la base: definir si se unifican."],
+["A10","Mar 12","15:00","Actividad de Sandro","Comunidad","Sandro","","Pendiente","","","","","","","","","","",""],
+["A11","Mié 13","16:00","Misa","Espiritualidad","","","No requiere ficha","","","","","","","","","","",""],
+["A12","Mié 13","10:00","Rafting","Grupo","","Jornada completa","Pendiente","","","","","","","","","","","Jornada de grupo con las 4 comidas compartidas. Aprovechar para preparar sketches y danzas para el gran fogón del viernes."],
+["A13","Sáb 16","14:00","Visita a bodega","Grupo","","","Pendiente","","","","","","","","","","","Salida de grupo."],
+["A14","Vie 15","15:00","Armado del fogón","Técnica","","","Pendiente","","","","","","","","","","","Armado por ramas."],
+["A15","Mié 13","19:30","Juegos interramas y preparación del fogón","Grupo","","","Pendiente","","","","","","","","","","","Jornada de grupo del rafting. Se preparan sketches y danzas para el gran fogón del viernes."],
+["A16","Vie 15","19:30","Gran fogón y cena de grupo","Grupo","","","Pendiente","","","","","","","","","","","Cena: empanadas."],
+["A17","Vie 15","22:00","Velada","Comunidad","","","Pendiente","","","","","","","","","","",""],
+["A18","Sáb 16","10:00","Desarme general","Logística","","","No requiere ficha","","","","","","","","","","",""],
+["A19","Sáb 16","11:30","Carga del camión","Logística","","","No requiere ficha","","","","","","","","","","",""],
+["A20","Sáb 16","19:00","Viaje de regreso con cena","Logística","","","No requiere ficha","","","","","","","","","","","Llegada al campito el domingo 17 a las 11:00."],
+["A21","Lun 11","15:00","Dos Minions por una banana","Juego","","","Pendiente","","","","","","","","","","",""],
+["A22","Lun 11","16:00","Batalla naval","Juego","Facu","","Pendiente","","","","","","","","","","",""],
+["A23","Lun 11","22:00","Rayo mortífero","Juego","Lucho","","Pendiente","","","","","","","","","","",""],
+["A24","Mar 12","11:00","Quemar el hilo","Juego","Lucho","","Pendiente","","","","","","","","","","",""],
+["A25","Vie 15","10:00","Búsqueda del tesoro","Juego","Tizi","","Pendiente","","","","","","","","","","","Es otra búsqueda del tesoro, distinta de la del sábado 9 (Amma)."],
+["A26","Dom 17","11:00","Llegada al campito y descarga","Logística","","","No requiere ficha","","","","","","","","","","",""],
+["A27","Mar 12","10:00","Operación banana: el desafío de los Minions","Juego","","","Pendiente","","","","","","","","","","",""],
+["A28","Mar 12","16:00","Catapulta de bananas","Técnica","Facu","","Pendiente","","","","","","","","","","",""]];
+const FALLBACK_MENU = [["Día","Desayuno","Almuerzo","Merienda","Cena","Observaciones"],
+["Sáb 9","Viaje","Comida a la canasta","Jugo / galletitas","Arroz primavera (choclo, arvejas, zanahoria, huevo)","Cena de grupo"],
+["Dom 10","Infusión / pan con dulce / galletitas","Carne con ensalada","Infusión / chocolatada / galletitas","Tarta (queso y choclo, cebolla, verdura, jamón y queso)",""],
+["Lun 11","Infusión / pan con dulce / galletitas","Suprema con ensalada","Infusión / chocolatada / galletitas","Hamburguesas y revuelto de zapallitos / ensalada",""],
+["Mar 12","Infusión / pan con dulce / galletitas","Salchichas con puré / panchos","Infusión / chocolatada / galletitas","Fideos con tuco",""],
+["Mié 13","Infusión / pan con dulce / galletitas","Milanesa con ensalada","Infusión / chocolatada / galletitas","Pastel de papas","Rafting: las 4 comidas son de grupo"],
+["Jue 14","Infusión / pan con dulce / galletitas","Pollo a la parrilla y ensalada","Infusión / chocolatada / galletitas","Arroz con atún",""],
+["Vie 15","Infusión / pan con dulce / galletitas","Salpicón de ave","Infusión / chocolatada / galletitas","Empanadas (fogón)","Cena de grupo"],
+["Sáb 16","Infusión / pan con dulce / galletitas","Hamburguesas a la parrilla","Jugo / galletitas","Pizza","Cena de grupo"]];
+
+const state = { day: "", resp: "", tipo: "", estado: "", act: [], menu: {}, fichas: [] };
+try { const s = JSON.parse(localStorage.getItem("sr27-filtros") || "{}"); Object.assign(state, { day: s.day || "", resp: s.resp || "", tipo: s.tipo || "", estado: s.estado || "" }); } catch (e) {}
+const save = () => { try { localStorage.setItem("sr27-filtros", JSON.stringify({ day: state.day, resp: state.resp, tipo: state.tipo, estado: state.estado })); } catch (e) {} };
+
+const $ = (id) => document.getElementById(id);
+const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
+const lines = (s) => String(s || "").split(/\n+/).map(t => t.replace(/^\s*[•\-–]\s*/, "").trim()).filter(Boolean);
+const norm = (s) => String(s || "").trim();
+const money = (n) => "$" + Math.round(n).toLocaleString("es-AR");
+const parseCost = (s) => { const d = String(s || "").replace(/[^\d]/g, ""); return d ? Number(d) : 0; };
+
+function toObjects(values) {
+  if (!Array.isArray(values) || values.length < 2) return [];
+  const head = values[0].map(norm);
+  return values.slice(1).filter(r => r && r.some(c => norm(c))).map(r => {
+    const o = {}; head.forEach((h, i) => { o[h] = r[i] == null ? "" : String(r[i]); }); o["Día"] = canonDay(o["Día"]); return o;
+  }).filter(o => norm(o["Actividad"]));
+}
+function canonDay(d) { const k = norm(d).toLowerCase(); const f = DAYS.find(x => x[0].toLowerCase() === k); return f ? f[0] : norm(d); }
+function setData(actValues, menuValues) {
+  if (actValues) state.act = toObjects(actValues);
+  if (menuValues) { state.menu = {}; toObjects2(menuValues).forEach(m => { state.menu[canonDay(m["Día"])] = m; }); }
+  render();
+}
+function toObjects2(values) {
+  if (!Array.isArray(values) || values.length < 2) return [];
+  const head = values[0].map(norm);
+  return values.slice(1).map(r => { const o = {}; head.forEach((h, i) => { o[h] = r && r[i] != null ? String(r[i]) : ""; }); return o; });
+}
+
+const isLogi = (a) => norm(a["Estado"]) === "No requiere ficha";
+const isDone = (a) => norm(a["Estado"]) === "Completa";
+const dayOrder = (d) => { const i = DAYS.findIndex(x => x[0] === norm(d)); return i < 0 ? 98 : i; };
+const timeKey = (t) => { const m = String(t || "").match(/(\d{1,2}):(\d{2})/); return m ? Number(m[1]) * 60 + Number(m[2]) : 9999; };
+
+function buildFilters() {
+  const days = $("days"); days.textContent = "";
+  const present = new Set(state.act.map(a => norm(a["Día"])));
+  const opts = [["", "Todos los días"]].concat(DAYS.filter(d => present.has(d[0]) || state.menu[d[0]]));
+  state.act.forEach(a => { const d = norm(a["Día"]); if (d && !DAYS.some(x => x[0] === d) && !opts.some(o => o[0] === d)) opts.push([d, d]); });
+  if (!opts.some(o => o[0] === state.day)) state.day = "";
+  opts.forEach(([v, label]) => {
+    const b = el("button", null, v ? v : label); b.type = "button"; b.dataset.v = v; b.setAttribute("aria-pressed", String(state.day === v));
+    if (v) b.title = label;
+    b.addEventListener("click", () => { state.day = v; save(); render(); });
+    days.appendChild(b);
+  });
+  fillSelect($("f-resp"), uniq(state.act.flatMap(a => norm(a["Responsable"]).split(/\s+y\s+|\s*[,\/]\s*/)).map(norm).filter(Boolean)), "resp");
+  fillSelect($("f-tipo"), uniq(state.act.map(a => norm(a["Tipo"])).filter(Boolean)), "tipo");
+  document.querySelectorAll("#f-estado button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.v === state.estado)));
+}
+const uniq = (arr) => Array.from(new Set(arr)).sort((a, b) => a.localeCompare(b, "es"));
+function fillSelect(sel, values, key) {
+  const first = sel.options[0]; sel.textContent = ""; sel.appendChild(first);
+  values.forEach(v => { const o = el("option", null, v); o.value = v; sel.appendChild(o); });
+  if (!values.includes(state[key])) state[key] = "";
+  sel.value = state[key];
+}
+$("f-resp").addEventListener("change", e => { state.resp = e.target.value; save(); render(); });
+$("f-tipo").addEventListener("change", e => { state.tipo = e.target.value; save(); render(); });
+document.querySelectorAll("#f-estado button").forEach(b => b.addEventListener("click", () => { state.estado = b.dataset.v; save(); render(); }));
+
+function passes(a) {
+  if (state.day && norm(a["Día"]) !== state.day) return false;
+  if (state.resp && !norm(a["Responsable"]).includes(state.resp)) return false;
+  if (state.tipo && norm(a["Tipo"]) !== state.tipo) return false;
+  if (state.estado === "Completa" && !isDone(a)) return false;
+  if (state.estado === "pend" && (isDone(a) || isLogi(a))) return false;
+  return true;
+}
+
+function render() {
+  buildFilters();
+  const fichas = state.act.filter(a => !isLogi(a));
+  const done = fichas.filter(isDone).length;
+  $("s-fichas").textContent = done + " de " + fichas.length;
+  $("s-bar").style.width = (fichas.length ? Math.round(done / fichas.length * 100) : 0) + "%";
+  $("s-pend").textContent = String(fichas.length - done);
+  $("s-costo").textContent = money(state.act.reduce((s, a) => s + parseCost(a["Costo"]), 0));
+
+  const tl = $("timeline"); tl.textContent = "";
+  const shown = state.act.filter(passes);
+  const groups = new Map();
+  shown.forEach(a => { const d = norm(a["Día"]) || "A confirmar"; if (!groups.has(d)) groups.set(d, []); groups.get(d).push(a); });
+  if (!state.estado && !state.resp && !state.tipo) {
+    Object.keys(state.menu).forEach(d => { if ((!state.day || state.day === d) && !groups.has(d)) groups.set(d, []); });
+  }
+  const order = Array.from(groups.keys()).sort((a, b) => dayOrder(a) - dayOrder(b));
+  if (!order.length) { tl.appendChild(el("p", "empty", "No hay actividades con estos filtros.")); }
+  order.forEach(d => {
+    const items = groups.get(d).sort((x, y) => timeKey(x["Hora"]) - timeKey(y["Hora"]));
+    const sec = el("section", "day"); sec.setAttribute("aria-label", d);
+    const head = el("div", "dayhead");
+    const full = (DAYS.find(x => x[0] === d) || [d, d])[1];
+    head.appendChild(el("h2", null, full));
+    const n = items.filter(a => !isLogi(a)).length;
+    if (n) head.appendChild(el("span", "count", n + (n === 1 ? " actividad" : " actividades")));
+    sec.appendChild(head);
+    const m = state.menu[d];
+    if (m) {
+      const box = el("div", "menu");
+      ["Desayuno", "Almuerzo", "Merienda", "Cena"].forEach(k => { if (norm(m[k])) { const c = el("div"); c.appendChild(el("b", null, k)); c.appendChild(document.createTextNode(m[k])); box.appendChild(c); } });
+      if (norm(m["Observaciones"])) { const c = el("div"); c.appendChild(el("b", null, "Nota")); c.appendChild(document.createTextNode(m["Observaciones"])); box.appendChild(c); }
+      sec.appendChild(box);
+    }
+    const list = el("div", "list");
+    items.forEach(a => list.appendChild(card(a)));
+    sec.appendChild(list);
+    tl.appendChild(sec);
+  });
+  extras();
+}
+
+function card(a) {
+  const logi = isLogi(a), done = isDone(a), estado = norm(a["Estado"]);
+  const det = el("details", "card" + (logi ? " logi" : done ? "" : " pending"));
+  det.id = "act-" + norm(a["ID"]);
+  const sum = el("summary");
+  sum.appendChild(el("span", "time", norm(a["Hora"]) || "–"));
+  const t = el("div", "title");
+  t.appendChild(el("h3", null, a["Actividad"]));
+  if (!logi) {
+    const sub = el("div", "sub");
+    if (norm(a["Responsable"])) sub.appendChild(el("span", null, a["Responsable"]));
+    if (norm(a["Duración"])) sub.appendChild(el("span", null, a["Duración"]));
+    if (norm(a["Riesgo"])) sub.appendChild(el("span", "risk " + norm(a["Riesgo"]), "Riesgo " + norm(a["Riesgo"]).toLowerCase()));
+    if (parseCost(a["Costo"])) sub.appendChild(el("span", null, money(parseCost(a["Costo"]))));
+    if (sub.childNodes.length) t.appendChild(sub);
+    const o = lines(a["Objetivos"])[0];
+    if (o) t.appendChild(el("p", "obj", o));
+    else if (!done) t.appendChild(el("p", "missing obj", "Falta completar la ficha"));
+  } else if (norm(a["Notas"])) {
+    t.appendChild(el("div", "sub", a["Notas"]));
+  }
+  sum.appendChild(t);
+  if (!logi) {
+    const tags = el("div", "tags");
+    tags.appendChild(el("span", "pill " + (done ? "ok" : estado === "En curso" ? "prog" : "todo"), done ? "Ficha completa" : estado || "Pendiente"));
+    if (norm(a["Tipo"])) tags.appendChild(el("span", "type", a["Tipo"]));
+    tags.appendChild(el("span", "chev", "›"));
+    sum.appendChild(tags);
+  }
+  det.appendChild(sum);
+  if (logi) { sum.addEventListener("click", e => e.preventDefault()); return det; }
+
+  const body = el("div", "body");
+  const objs = lines(a["Objetivos"]);
+  const mats = lines(a["Materiales"]);
+  if (objs.length > 1 || mats.length) {
+    const g = el("div", "grid2");
+    if (objs.length) g.appendChild(listSec("Objetivos", objs));
+    if (mats.length) g.appendChild(listSec("Materiales", mats));
+    body.appendChild(g);
+  }
+  if (norm(a["Desarrollo"])) body.appendChild(textSec("Desarrollo", a["Desarrollo"]));
+  if (norm(a["Recupero"])) {
+    const r = lines(a["Recupero"]);
+    body.appendChild(/^\s*[•\-–]/m.test(a["Recupero"]) ? listSec("Recupero", r) : textSec("Recupero", a["Recupero"]));
+  }
+  const g2 = el("div", "grid2");
+  if (norm(a["Detalle de riesgo"])) g2.appendChild(listSec("Análisis de riesgo" + (norm(a["Riesgo"]) ? " · " + norm(a["Riesgo"]) : ""), lines(a["Detalle de riesgo"])));
+  if (norm(a["Áreas de desarrollo"])) g2.appendChild(listSec("Áreas de desarrollo", lines(a["Áreas de desarrollo"])));
+  if (norm(a["Puntos de la Ley"])) g2.appendChild(listSec("Puntos de la Ley", lines(a["Puntos de la Ley"])));
+  if (g2.childNodes.length) body.appendChild(g2);
+  if (norm(a["Anexos"])) body.appendChild(textSec("Anexos", a["Anexos"]));
+  if (norm(a["Notas"])) body.appendChild(textSec("Notas", a["Notas"]));
+  if (!done) {
+    const miss = ["Objetivos", "Desarrollo", "Recupero", "Detalle de riesgo"].filter(k => !norm(a[k]));
+    if (miss.length) body.appendChild(el("p", "missing", "Falta: " + miss.join(", ").toLowerCase() + "."));
+  }
+  const f = fichaDe(a);
+  if (f) { const s = el("section"); const l = el("a", "ficha-link", "Ver ficha REME completa ›"); l.href = "fichas/" + f.slug + ".html"; s.appendChild(l); body.appendChild(s); }
+  det.appendChild(body);
+  return det;
+}
+function listSec(title, items) {
+  const s = el("section"); s.appendChild(el("h4", null, title));
+  const ul = el("ul"); items.forEach(i => ul.appendChild(el("li", null, i))); s.appendChild(ul); return s;
+}
+function textSec(title, text) {
+  const s = el("section"); s.appendChild(el("h4", null, title));
+  lines(text).forEach(p => {
+    const isPhase = p.length < 40 && p === p.toUpperCase() && /[A-ZÁÉÍÓÚÑ]/.test(p);
+    s.appendChild(el(isPhase ? "div" : "p", isPhase ? "phase" : null, isPhase ? p.charAt(0) + p.slice(1).toLowerCase() : p));
+  });
+  return s;
+}
+function extras() {
+  const ul = $("materiales"); ul.textContent = "";
+  const mats = [];
+  state.act.slice().sort((x, y) => dayOrder(x["Día"]) - dayOrder(y["Día"]) || timeKey(x["Hora"]) - timeKey(y["Hora"])).forEach(a => lines(a["Materiales"]).forEach(m => mats.push([m, a["Actividad"]])));
+  if (!mats.length) ul.appendChild(el("li", null, "Todavía no hay materiales cargados."));
+  mats.forEach(([m, act]) => { const li = el("li", null, m + " "); li.appendChild(el("span", null, "· " + act)); ul.appendChild(li); });
+
+  const r = $("resolver"); r.textContent = "";
+  const todo = [];
+  state.act.forEach(a => {
+    if (norm(a["Día"]) === "A confirmar") todo.push("Definir el día de «" + a["Actividad"] + "».");
+    if (!isLogi(a) && !isDone(a) && !norm(a["Responsable"])) todo.push("Asignar responsable a «" + a["Actividad"] + "».");
+  });
+  const done = state.act.filter(isDone);
+  if (done.length && done.every(a => !norm(a["Puntos de la Ley"]))) todo.push("Marcar los puntos de la Ley y las áreas de desarrollo de cada ficha (en el documento figuran todos sin seleccionar).");
+  if (!todo.length) r.appendChild(el("li", null, "Nada pendiente por ahora."));
+  todo.forEach(t => r.appendChild(el("li", null, t)));
+}
+
+/* Fuente de datos */
+function setSource(kind, text, btn) {
+  $("src-dot").className = "dot" + (kind === "live" ? " live" : kind === "err" ? " err" : "");
+  $("src-text").textContent = text;
+  const b = $("src-btn");
+  if (btn) { b.textContent = btn.label; b.onclick = btn.onClick; b.hidden = false; } else b.hidden = true;
+}
+const valuesOf = (res) => { const p = res && res.payload; if (!p || typeof p !== "object") return null; return p.values || (p.content && p.content.values) || null; };
+const hhmm = (ms) => new Date(ms).toLocaleString("es-AR", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" });
+
+/* Sitio web (fuera de claude.ai): lee la planilla compartida "cualquiera con el enlace" vía CSV. */
+function parseCSV(text) {
+  const rows = []; let row = [], cell = "", q = false;
+  for (let i = 0; i < text.length; i++) {
+    const ch = text[i];
+    if (q) {
+      if (ch === '"') { if (text[i + 1] === '"') { cell += '"'; i++; } else q = false; }
+      else cell += ch;
+    } else if (ch === '"') q = true;
+    else if (ch === ",") { row.push(cell); cell = ""; }
+    else if (ch === "\n" || ch === "\r") { if (ch === "\r" && text[i + 1] === "\n") i++; row.push(cell); rows.push(row); row = []; cell = ""; }
+    else cell += ch;
+  }
+  if (cell !== "" || row.length) { row.push(cell); rows.push(row); }
+  return rows;
+}
+async function fetchTab(name) {
+  const url = "https://docs.google.com/spreadsheets/d/" + SHEET_ID + "/gviz/tq?tqx=out:csv&headers=1&sheet=" + encodeURIComponent(name);
+  const r = await fetch(url, { cache: "no-store" });
+  if (!r.ok) throw new Error("http " + r.status);
+  const t = await r.text();
+  if (/^\s*</.test(t)) throw new Error("no compartida");
+  const rows = parseCSV(t);
+  if (!rows.length || !rows[0].includes(name === "Menú" ? "Día" : "Actividad")) throw new Error("formato");
+  return rows;
+}
+async function loadPublic() {
+  setSource("", "Leyendo la planilla…");
+  try {
+    const [a, m] = await Promise.all([fetchTab("Actividades"), fetchTab("Menú")]);
+    setData(a, m);
+    setSource("live", "Planilla en vivo · leída " + hhmm(Date.now()), { label: "Actualizar", onClick: loadPublic });
+  } catch (e) {
+    setSource("err", "Copia guardada del 27/11: no se pudo leer la planilla (tiene que estar compartida como «cualquiera con el enlace»).", { label: "Reintentar", onClick: loadPublic });
+  }
+}
+
+/* Fichas REME: las genera la GitHub Action a partir de la carpeta ACTIVIDADES de Drive. */
+const fold = (s) => String(s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+const words = (s) => fold(s).split(" ").filter(w => w.length > 3).map(w => w.replace(/s$/, ""));
+function fichaDe(a) {
+  const want = words(a["Actividad"]);
+  if (!want.length) return null;
+  let best = null, bestScore = 0;
+  state.fichas.forEach(f => {
+    const have = new Set(words((f.actividad || "") + " " + f.titulo));
+    const score = want.filter(w => have.has(w)).length / want.length;
+    if (score > bestScore) { best = f; bestScore = score; }
+  });
+  return bestScore >= 0.75 ? best : null;
+}
+function renderFichas() {
+  const box = $("fichas"), list = $("fichas-list");
+  list.textContent = "";
+  box.hidden = !state.fichas.length;
+  state.fichas.forEach(f => {
+    const c = el("a", "ficha"); c.href = "fichas/" + f.slug + ".html";
+    c.appendChild(el("h3", null, f.actividad || f.titulo));
+    const sub = el("div", "sub");
+    if (f.responsable && !/a definir/i.test(f.responsable)) sub.appendChild(el("span", null, f.responsable));
+    if (f.modificado) sub.appendChild(el("span", null, "Actualizada " + new Date(f.modificado).toLocaleDateString("es-AR")));
+    if (sub.childNodes.length) c.appendChild(sub);
+    if (f.resumen) c.appendChild(el("p", null, f.resumen));
+    list.appendChild(c);
+  });
+}
+setData(FALLBACK_ACT, FALLBACK_MENU);
+
+fetch("fichas/fichas.json", { cache: "no-store" }).then(r => r.ok ? r.json() : null).then(j => {
+  if (!j || !Array.isArray(j.fichas)) return;
+  state.fichas = j.fichas; renderFichas(); render();
+}).catch(() => {});
+
+(async () => {
+  let mcp = null;
+  try { mcp = window.claude && window.claude.use ? await window.claude.use("mcp") : null; } catch (e) { mcp = null; }
+  if (!mcp) { loadPublic(); return; }
+  setSource("", "Conectando con la planilla…");
+  const SERVER = "Google Sheets";
+  const reqs = { act: { spreadsheetId: SHEET_ID, range: "Actividades!A1:S" }, menu: { spreadsheetId: SHEET_ID, range: "Menú!A1:F" } };
+  let gotAny = false;
+  const refresh = { label: "Actualizar", onClick: async () => { setSource("", "Actualizando…"); try { await mcp.invalidate(SERVER, "get_values"); } catch (e) {} } };
+  const onErr = (err) => {
+    const c = err && err.code;
+    if (["needs_reauth", "server_not_connected", "selection_required", "blocked_by_policy", "not_in_manifest", "not_granted", "capability_disabled", "capability_removed"].includes(c)) {
+      setData(FALLBACK_ACT, FALLBACK_MENU); gotAny = false;
+    }
+    if (c === "needs_reauth") setSource("err", "Copia guardada: reconectá Google Sheets en Ajustes → Conectores de claude.ai.");
+    else if (c === "server_not_connected") setSource("err", "Copia guardada: agregá el conector Google Sheets en claude.ai para ver la planilla en vivo.");
+    else if (c === "approval_required") setSource("err", "Copia guardada: falta permitir el acceso a la planilla.", { label: "Permitir", onClick: async () => {
+      try { const [a, m] = await Promise.all([mcp.callTool(SERVER, "get_values", reqs.act), mcp.callTool(SERVER, "get_values", reqs.menu)]); setData(valuesOf(a), valuesOf(m)); setSource("live", "Planilla en vivo · " + hhmm(Date.now()), refresh); } catch (e) { onErr(e); }
+    } });
+    else if (c === "not_in_manifest") setSource("err", "Copia guardada: el acceso a la planilla está desactivado para esta página.");
+    else if (c === "tool_error") setSource("err", "Copia guardada: no se pudo leer la planilla (¿tenés acceso al archivo?).", refresh);
+    else if (c === "server_unavailable" || c === "upstream_error" || c === "rate_limited") setSource("err", (gotAny ? "Datos de la última lectura" : "Copia guardada") + ": la planilla no respondió.", refresh);
+    else setSource("err", "Copia guardada del 27/11.");
+  };
+  const handler = (key) => (ev) => {
+    if (ev.type === "error") { onErr(ev.error); return; }
+    const v = valuesOf(ev.result);
+    if (!v) { setSource("err", "La planilla devolvió un formato inesperado; se muestra la copia guardada."); return; }
+    gotAny = true;
+    if (key === "act") setData(v, null); else setData(null, v);
+    const at = ev.result.cache ? ev.result.cache.storedAt : Date.now();
+    setSource("live", "Planilla en vivo · leída " + hhmm(at), refresh);
+  };
+  try {
+    mcp.watchTool(SERVER, "get_values", reqs.act, handler("act"), { cache: { staleTime: 60000, gcTime: 86400000 }, refetchInterval: 300000 });
+    mcp.watchTool(SERVER, "get_values", reqs.menu, handler("menu"), { cache: { staleTime: 60000, gcTime: 86400000 }, refetchInterval: 300000 });
+  } catch (e) { onErr(e); }
+})();
+})();
+</script>
+
+</body></html>
