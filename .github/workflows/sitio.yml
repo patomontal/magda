@@ -5,6 +5,7 @@ on:
     branches: [main]
   schedule:
     - cron: "*/30 * * * *" # cada 30 minutos revisa si hay fichas nuevas en Drive
+  pull_request: {} # en un PR solo prueba que Drive responda; no publica
   workflow_dispatch: {}
 
 permissions:
@@ -36,8 +37,13 @@ jobs:
         if: env.GOOGLE_SERVICE_ACCOUNT_JSON != ''
         run: python scripts/sync_fichas.py
 
+      - name: Avisar si falta la clave de Google
+        if: env.GOOGLE_SERVICE_ACCOUNT_JSON == ''
+        run: echo "::warning::Falta el secret GOOGLE_SERVICE_ACCOUNT_JSON; no se traen fichas de Drive."
+
       - name: Guardar fichas nuevas en el repo
         id: cambios
+        if: github.event_name != 'pull_request'
         run: |
           git add fichas
           if git diff --cached --quiet; then

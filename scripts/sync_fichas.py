@@ -176,6 +176,10 @@ def from_drive():
         if not token:
             break
 
+    if not files:
+        sys.exit("La cuenta de servicio no ve ningún documento en la carpeta ACTIVIDADES. "
+                 f"Compartí la carpeta con {info.get('client_email', 'la cuenta de servicio')} como Lector.")
+
     previous = load_manifest()
     used, fichas, cambios = set(), [], 0
     for item in sorted(files, key=lambda x: x["modifiedTime"]):
