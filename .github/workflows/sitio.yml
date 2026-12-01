@@ -1,0 +1,81 @@
+name: Actualizar sitio
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "*/30 * * * *" # cada 30 minutos revisa si hay fichas nuevas en Drive
+  pull_request: {} # en un PR solo prueba que Drive responda; no publica
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: sitio
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
+    outputs:
+      publish: ${{ steps.cambios.outputs.publish }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Instalar herramientas
+        if: env.GOOGLE_SERVICE_ACCOUNT_JSON != ''
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq pandoc
+          pip install --quiet google-api-python-client==2.151.0 google-auth==2.36.0
+
+      - name: Traer fichas REME de Drive
+        if: env.GOOGLE_SERVICE_ACCOUNT_JSON != ''
+        run: python scripts/sync_fichas.py
+
+      - name: Avisar si falta la clave de Google
+        if: env.GOOGLE_SERVICE_ACCOUNT_JSON == ''
+        run: echo "::warning::Falta el secret GOOGLE_SERVICE_ACCOUNT_JSON; no se traen fichas de Drive."
+
+      - name: Guardar fichas nuevas en el repo
+        id: cambios
+        if: github.event_name != 'pull_request'
+        run: |
+          git add fichas
+          if git diff --cached --quiet; then
+            echo "Sin fichas nuevas."
+            if [ "${{ github.event_name }}" = "schedule" ]; then echo "publish=false" >> "$GITHUB_OUTPUT"; else echo "publish=true" >> "$GITHUB_OUTPUT"; fi
+          else
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -m "Actualizar fichas REME desde Drive"
+            git push
+            echo "publish=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Armar el sitio
+        if: steps.cambios.outputs.publish == 'true'
+        run: |
+          mkdir -p _site
+          cp index.html _site/
+          cp -r fichas _site/
+
+      - uses: actions/upload-pages-artifact@v3
+        if: steps.cambios.outputs.publish == 'true'
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    if: needs.build.outputs.publish == 'true'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

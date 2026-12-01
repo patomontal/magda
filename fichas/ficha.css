@@ -1,0 +1,17 @@
+:root{--bg:#F3F4F6;--surface:#fff;--ink:#1C2333;--muted:#5F6672;--line:#DADDE2;--denim:#15233F;--denim-ink:#fff;--goggle:#C8102E;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#131518;--surface:#1D2025;--ink:#ECEEF1;--muted:#A3A8B1;--line:#30343B;--denim:#17243F;--denim-ink:#ECEEF1;--goggle:#F06A6E;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Nunito","Segoe UI",system-ui,sans-serif}
+.wrap{max-width:860px;margin:0 auto;padding:0 16px}
+.top{background:var(--denim);color:var(--denim-ink);padding:1.5rem 0 1.25rem}
+.top h1{margin:.4rem 0 .2rem;font:800 clamp(1.6rem,5vw,2.4rem)/1.15 "Baloo 2","Trebuchet MS",system-ui,sans-serif}
+.top a{color:inherit;font-weight:700}
+.back{text-decoration:none;opacity:.85}
+.meta{margin:0;opacity:.85;font-size:.9rem}
+.doc{background:var(--surface);border:1px solid var(--line);border-radius:14px;margin:1.25rem auto 3rem;padding:1.25rem 1.25rem 1.5rem;overflow-wrap:anywhere}
+.doc img{max-width:100%;height:auto}
+.doc table{border-collapse:collapse;width:100%;display:block;overflow-x:auto}
+.doc colgroup{display:none}
+.doc tr>:first-child{width:32%;font-weight:700}
+.doc td,.doc th{border:1px solid var(--line);padding:.4rem .6rem;vertical-align:top}
+.doc h1,.doc h2,.doc h3{line-height:1.2}
